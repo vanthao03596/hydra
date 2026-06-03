@@ -33,94 +33,98 @@ import (
 )
 
 const (
-	KeyRoot                                      = ""
-	HSMEnabled                                   = "hsm.enabled"
-	HSMLibraryPath                               = "hsm.library"
-	HSMPin                                       = "hsm.pin"
-	HSMSlotNumber                                = "hsm.slot"
-	HSMKeySetPrefix                              = "hsm.key_set_prefix"
-	HSMTokenLabel                                = "hsm.token_label" // #nosec G101
-	KeyWellKnownKeys                             = "webfinger.jwks.broadcast_keys"
-	KeyOAuth2ClientRegistrationURL               = "webfinger.oidc_discovery.client_registration_url"
-	KeyOAuth2TokenURL                            = "webfinger.oidc_discovery.token_url" // #nosec G101
-	KeyOAuth2AuthURL                             = "webfinger.oidc_discovery.auth_url"
-	KeyVerifiableCredentialsURL                  = "webfinger.oidc_discovery.verifiable_credentials_url" // #nosec G101
-	KeyJWKSURL                                   = "webfinger.oidc_discovery.jwks_url"
-	KeyOIDCDiscoverySupportedClaims              = "webfinger.oidc_discovery.supported_claims"
-	KeyOIDCDiscoverySupportedScope               = "webfinger.oidc_discovery.supported_scope"
-	KeyOIDCDiscoveryUserinfoEndpoint             = "webfinger.oidc_discovery.userinfo_url"
-	KeyOAuth2DeviceAuthorisationURL              = "webfinger.oidc_discovery.device_authorization_url"
-	KeySubjectTypesSupported                     = "oidc.subject_identifiers.supported_types"
-	KeyDefaultClientScope                        = "oidc.dynamic_client_registration.default_scope"
-	KeyDSN                                       = "dsn"
-	KeyClientHTTPNoPrivateIPRanges               = "clients.http.disallow_private_ip_ranges"
-	KeyClientHTTPPrivateIPExceptionURLs          = "clients.http.private_ip_exception_urls"
-	KeyHasherAlgorithm                           = "oauth2.hashers.algorithm"
-	KeyBCryptCost                                = "oauth2.hashers.bcrypt.cost"
-	KeyPBKDF2Iterations                          = "oauth2.hashers.pbkdf2.iterations"
-	KeyEncryptSessionData                        = "oauth2.session.encrypt_at_rest"
-	KeyCookieSameSiteMode                        = "serve.cookies.same_site_mode"
-	KeyCookieSameSiteLegacyWorkaround            = "serve.cookies.same_site_legacy_workaround"
-	KeyCookieDomain                              = "serve.cookies.domain"
-	KeyCookieSecure                              = "serve.cookies.secure"
-	KeyCookieLoginCSRFName                       = "serve.cookies.names.login_csrf"
-	KeyCookieDeviceCSRFName                      = "serve.cookies.names.device_csrf"
-	KeyCookieConsentCSRFName                     = "serve.cookies.names.consent_csrf"
-	KeyCookieSessionName                         = "serve.cookies.names.session"
-	KeyCookieSessionPath                         = "serve.cookies.paths.session"
-	KeyConsentRequestMaxAge                      = "ttl.login_consent_request"
-	KeyAccessTokenLifespan                       = "ttl.access_token"  // #nosec G101
-	KeyRefreshTokenLifespan                      = "ttl.refresh_token" // #nosec G101
-	KeyVerifiableCredentialsNonceLifespan        = "ttl.vc_nonce"      // #nosec G101
-	KeyIDTokenLifespan                           = "ttl.id_token"      // #nosec G101
-	KeyAuthCodeLifespan                          = "ttl.auth_code"
-	KeyDeviceAndUserCodeLifespan                 = "ttl.device_user_code"
-	KeyAuthenticationSessionLifespan             = "ttl.authentication_session"
-	KeyScopeStrategy                             = "strategies.scope"
-	KeyGetCookieSecrets                          = "secrets.cookie"
-	KeyGetSystemSecret                           = "secrets.system"
-	KeyPaginationSecrets                         = "secrets.pagination"
-	KeyLogoutRedirectURL                         = "urls.post_logout_redirect"
-	KeyLoginURL                                  = "urls.login"
-	KeyRegistrationURL                           = "urls.registration"
-	KeyLogoutURL                                 = "urls.logout"
-	KeyConsentURL                                = "urls.consent"
-	KeyErrorURL                                  = "urls.error"
-	KeyDeviceVerificationURL                     = "urls.device.verification"
-	KeyDeviceDoneURL                             = "urls.device.success"
-	KeyPublicURL                                 = "urls.self.public"
-	KeyAdminURL                                  = "urls.self.admin"
-	KeyIssuerURL                                 = "urls.self.issuer"
-	KeyIdentityProviderAdminURL                  = "urls.identity_provider.url"
-	KeyIdentityProviderPublicURL                 = "urls.identity_provider.publicUrl"
-	KeyIdentityProviderHeaders                   = "urls.identity_provider.headers"
-	KeyAccessTokenStrategy                       = "strategies.access_token"
-	KeyJWTScopeClaimStrategy                     = "strategies.jwt.scope_claim"
-	KeyDBIgnoreUnknownTableColumns               = "db.ignore_unknown_table_columns"
-	KeySubjectIdentifierAlgorithmSalt            = "oidc.subject_identifiers.pairwise.salt"
-	KeyPublicAllowDynamicRegistration            = "oidc.dynamic_client_registration.enabled"
-	KeyDeviceAuthTokenPollingInterval            = "oauth2.device_authorization.token_polling_interval" // #nosec G101
-	KeyDeviceAuthUserCodeEntropyPreset           = "oauth2.device_authorization.user_code.entropy_preset"
-	KeyDeviceAuthUserCodeLength                  = "oauth2.device_authorization.user_code.length"
-	KeyDeviceAuthUserCodeCharacterSet            = "oauth2.device_authorization.user_code.character_set"
-	KeyPKCEEnforced                              = "oauth2.pkce.enforced"
-	KeyPKCEEnforcedForPublicClients              = "oauth2.pkce.enforced_for_public_clients"
-	KeyLogLevel                                  = "log.level"
-	KeyCGroupsV1AutoMaxProcsEnabled              = "cgroups.v1.auto_max_procs_enabled"
-	KeyGrantAllClientCredentialsScopesPerDefault = "oauth2.client_credentials.default_grant_allowed_scope" // #nosec G101
-	KeyExposeOAuth2Debug                         = "oauth2.expose_internal_errors"
-	KeyExcludeNotBeforeClaim                     = "oauth2.exclude_not_before_claim"
-	KeyAllowedTopLevelClaims                     = "oauth2.allowed_top_level_claims"
-	KeyMirrorTopLevelClaims                      = "oauth2.mirror_top_level_claims"
-	KeyPreserveExtClaims                         = "oauth2.preserve_ext_claims"
-	KeyRefreshTokenRotationGracePeriod           = "oauth2.grant.refresh_token.rotation_grace_period"      // #nosec G101
-	KeyRefreshTokenRotationGraceReuseCount       = "oauth2.grant.refresh_token.rotation_grace_reuse_count" // #nosec G101
-	KeyOAuth2GrantJWTIDOptional                  = "oauth2.grant.jwt.jti_optional"
-	KeyOAuth2GrantJWTIssuedDateOptional          = "oauth2.grant.jwt.iat_optional"
-	KeyOAuth2GrantJWTMaxDuration                 = "oauth2.grant.jwt.max_ttl"
-	KeyRefreshTokenHook                          = "oauth2.refresh_token_hook" // #nosec G101
-	KeyTokenHook                                 = "oauth2.token_hook"         // #nosec G101
-	KeyDevelopmentMode                           = "dev"
+	KeyRoot                                          = ""
+	HSMEnabled                                       = "hsm.enabled"
+	HSMLibraryPath                                   = "hsm.library"
+	HSMPin                                           = "hsm.pin"
+	HSMSlotNumber                                    = "hsm.slot"
+	HSMKeySetPrefix                                  = "hsm.key_set_prefix"
+	HSMTokenLabel                                    = "hsm.token_label" // #nosec G101
+	KeyWellKnownKeys                                 = "webfinger.jwks.broadcast_keys"
+	KeyOAuth2ClientRegistrationURL                   = "webfinger.oidc_discovery.client_registration_url"
+	KeyOAuth2TokenURL                                = "webfinger.oidc_discovery.token_url" // #nosec G101
+	KeyOAuth2AuthURL                                 = "webfinger.oidc_discovery.auth_url"
+	KeyVerifiableCredentialsURL                      = "webfinger.oidc_discovery.verifiable_credentials_url" // #nosec G101
+	KeyJWKSURL                                       = "webfinger.oidc_discovery.jwks_url"
+	KeyOIDCDiscoverySupportedClaims                  = "webfinger.oidc_discovery.supported_claims"
+	KeyOIDCDiscoverySupportedScope                   = "webfinger.oidc_discovery.supported_scope"
+	KeyOIDCDiscoveryUserinfoEndpoint                 = "webfinger.oidc_discovery.userinfo_url"
+	KeyOAuth2DeviceAuthorisationURL                  = "webfinger.oidc_discovery.device_authorization_url"
+	KeySubjectTypesSupported                         = "oidc.subject_identifiers.supported_types"
+	KeyDefaultClientScope                            = "oidc.dynamic_client_registration.default_scope"
+	KeyDSN                                           = "dsn"
+	KeyClientHTTPNoPrivateIPRanges                   = "clients.http.disallow_private_ip_ranges"
+	KeyClientHTTPPrivateIPExceptionURLs              = "clients.http.private_ip_exception_urls"
+	KeyHasherAlgorithm                               = "oauth2.hashers.algorithm"
+	KeyBCryptCost                                    = "oauth2.hashers.bcrypt.cost"
+	KeyPBKDF2Iterations                              = "oauth2.hashers.pbkdf2.iterations"
+	KeyEncryptSessionData                            = "oauth2.session.encrypt_at_rest"
+	KeyCookieSameSiteMode                            = "serve.cookies.same_site_mode"
+	KeyCookieSameSiteLegacyWorkaround                = "serve.cookies.same_site_legacy_workaround"
+	KeyCookieDomain                                  = "serve.cookies.domain"
+	KeyCookieSecure                                  = "serve.cookies.secure"
+	KeyCookieLoginCSRFName                           = "serve.cookies.names.login_csrf"
+	KeyCookieDeviceCSRFName                          = "serve.cookies.names.device_csrf"
+	KeyCookieConsentCSRFName                         = "serve.cookies.names.consent_csrf"
+	KeyCookieSessionName                             = "serve.cookies.names.session"
+	KeyCookieSessionPath                             = "serve.cookies.paths.session"
+	KeyConsentRequestMaxAge                          = "ttl.login_consent_request"
+	KeyAccessTokenLifespan                           = "ttl.access_token"  // #nosec G101
+	KeyRefreshTokenLifespan                          = "ttl.refresh_token" // #nosec G101
+	KeyVerifiableCredentialsNonceLifespan            = "ttl.vc_nonce"      // #nosec G101
+	KeyIDTokenLifespan                               = "ttl.id_token"      // #nosec G101
+	KeyAuthCodeLifespan                              = "ttl.auth_code"
+	KeyDeviceAndUserCodeLifespan                     = "ttl.device_user_code"
+	KeyAuthenticationSessionLifespan                 = "ttl.authentication_session"
+	KeyScopeStrategy                                 = "strategies.scope"
+	KeyGetCookieSecrets                              = "secrets.cookie"
+	KeyGetSystemSecret                               = "secrets.system"
+	KeyPaginationSecrets                             = "secrets.pagination"
+	KeyLogoutRedirectURL                             = "urls.post_logout_redirect"
+	KeyLoginURL                                      = "urls.login"
+	KeyRegistrationURL                               = "urls.registration"
+	KeyLogoutURL                                     = "urls.logout"
+	KeyConsentURL                                    = "urls.consent"
+	KeyErrorURL                                      = "urls.error"
+	KeyDeviceVerificationURL                         = "urls.device.verification"
+	KeyDeviceDoneURL                                 = "urls.device.success"
+	KeyPublicURL                                     = "urls.self.public"
+	KeyAdminURL                                      = "urls.self.admin"
+	KeyIssuerURL                                     = "urls.self.issuer"
+	KeyIdentityProviderAdminURL                      = "urls.identity_provider.url"
+	KeyIdentityProviderPublicURL                     = "urls.identity_provider.publicUrl"
+	KeyIdentityProviderHeaders                       = "urls.identity_provider.headers"
+	KeyAccessTokenStrategy                           = "strategies.access_token"
+	KeyJWTScopeClaimStrategy                         = "strategies.jwt.scope_claim"
+	KeyDBIgnoreUnknownTableColumns                   = "db.ignore_unknown_table_columns"
+	KeySubjectIdentifierAlgorithmSalt                = "oidc.subject_identifiers.pairwise.salt"
+	KeyPublicAllowDynamicRegistration                = "oidc.dynamic_client_registration.enabled"
+	KeyDeviceAuthTokenPollingInterval                = "oauth2.device_authorization.token_polling_interval" // #nosec G101
+	KeyDeviceAuthUserCodeEntropyPreset               = "oauth2.device_authorization.user_code.entropy_preset"
+	KeyDeviceAuthUserCodeLength                      = "oauth2.device_authorization.user_code.length"
+	KeyDeviceAuthUserCodeCharacterSet                = "oauth2.device_authorization.user_code.character_set"
+	KeyPKCEEnforced                                  = "oauth2.pkce.enforced"
+	KeyPKCEEnforcedForPublicClients                  = "oauth2.pkce.enforced_for_public_clients"
+	KeyLogLevel                                      = "log.level"
+	KeyCGroupsV1AutoMaxProcsEnabled                  = "cgroups.v1.auto_max_procs_enabled"
+	KeyGrantAllClientCredentialsScopesPerDefault     = "oauth2.client_credentials.default_grant_allowed_scope" // #nosec G101
+	KeyExposeOAuth2Debug                             = "oauth2.expose_internal_errors"
+	KeyExcludeNotBeforeClaim                         = "oauth2.exclude_not_before_claim"
+	KeyAllowedTopLevelClaims                         = "oauth2.allowed_top_level_claims"
+	KeyMirrorTopLevelClaims                          = "oauth2.mirror_top_level_claims"
+	KeyPreserveExtClaims                             = "oauth2.preserve_ext_claims"
+	KeyRefreshTokenRotationGracePeriod               = "oauth2.grant.refresh_token.rotation_grace_period"      // #nosec G101
+	KeyRefreshTokenRotationGraceReuseCount           = "oauth2.grant.refresh_token.rotation_grace_reuse_count" // #nosec G101
+	KeyOAuth2GrantJWTIDOptional                      = "oauth2.grant.jwt.jti_optional"
+	KeyOAuth2GrantJWTIssuedDateOptional              = "oauth2.grant.jwt.iat_optional"
+	KeyOAuth2GrantJWTMaxDuration                     = "oauth2.grant.jwt.max_ttl"
+	KeyOAuth2GrantTokenExchangeEnabled               = "oauth2.grant.token_exchange.enabled"                       // #nosec G101
+	KeyOAuth2GrantTokenExchangeAllowedSubjectTypes   = "oauth2.grant.token_exchange.allowed_subject_token_types"   // #nosec G101
+	KeyOAuth2GrantTokenExchangeAllowedRequestedTypes = "oauth2.grant.token_exchange.allowed_requested_token_types" // #nosec G101
+	KeyOAuth2GrantTokenExchangeEnforceMayAct         = "oauth2.grant.token_exchange.enforce_may_act"               // #nosec G101
+	KeyRefreshTokenHook                              = "oauth2.refresh_token_hook"                                 // #nosec G101
+	KeyTokenHook                                     = "oauth2.token_hook"                                         // #nosec G101
+	KeyDevelopmentMode                               = "dev"
 )
 
 const DSNMemory = "memory"
@@ -742,6 +746,33 @@ func (p *DefaultProvider) GetGrantTypeJWTBearerIssuedDateOptional(ctx context.Co
 
 func (p *DefaultProvider) GetJWTMaxDuration(ctx context.Context) time.Duration {
 	return p.getProvider(ctx).DurationF(KeyOAuth2GrantJWTMaxDuration, time.Hour*24*30)
+}
+
+func (p *DefaultProvider) GetTokenExchangeIsEnabled(ctx context.Context) bool {
+	return p.getProvider(ctx).Bool(KeyOAuth2GrantTokenExchangeEnabled)
+}
+
+func (p *DefaultProvider) GetTokenExchangeCanSkipClientAuth(context.Context) bool {
+	// Token exchange always requires an authenticated client.
+	return false
+}
+
+func (p *DefaultProvider) GetTokenExchangeAllowedSubjectTokenTypes(ctx context.Context) []string {
+	return p.getProvider(ctx).StringsF(KeyOAuth2GrantTokenExchangeAllowedSubjectTypes, []string{
+		"urn:ietf:params:oauth:token-type:access_token",
+		"urn:ietf:params:oauth:token-type:id_token",
+		"urn:ietf:params:oauth:token-type:jwt",
+	})
+}
+
+func (p *DefaultProvider) GetTokenExchangeAllowedRequestedTokenTypes(ctx context.Context) []string {
+	return p.getProvider(ctx).StringsF(KeyOAuth2GrantTokenExchangeAllowedRequestedTypes, []string{
+		"urn:ietf:params:oauth:token-type:access_token",
+	})
+}
+
+func (p *DefaultProvider) GetTokenExchangeEnforceMayAct(ctx context.Context) bool {
+	return p.getProvider(ctx).Bool(KeyOAuth2GrantTokenExchangeEnforceMayAct)
 }
 
 func (p *DefaultProvider) CookieDomain(ctx context.Context) string {

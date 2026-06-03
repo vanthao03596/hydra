@@ -47,6 +47,7 @@ var (
 	_ GrantTypeJWTBearerIDOptionalProvider         = (*Config)(nil)
 	_ GrantTypeJWTBearerIssuedDateOptionalProvider = (*Config)(nil)
 	_ GetJWTMaxDurationProvider                    = (*Config)(nil)
+	_ TokenExchangeConfigProvider                  = (*Config)(nil)
 	_ IDTokenLifespanProvider                      = (*Config)(nil)
 	_ IDTokenIssuerProvider                        = (*Config)(nil)
 	_ JWKSFetcherStrategyProvider                  = (*Config)(nil)
@@ -162,6 +163,21 @@ type Config struct {
 
 	// GrantTypeJWTBearerMaxDuration sets the maximum time after JWT issued date, during which the JWT is considered valid.
 	GrantTypeJWTBearerMaxDuration time.Duration
+
+	// TokenExchangeEnabled enables the RFC 8693 OAuth 2.0 Token Exchange grant type.
+	TokenExchangeEnabled bool
+
+	// TokenExchangeCanSkipClientAuth indicates whether client authentication can be skipped for token exchange.
+	TokenExchangeCanSkipClientAuth bool
+
+	// TokenExchangeAllowedSubjectTokenTypes are the token type URNs accepted as the subject_token (and actor_token).
+	TokenExchangeAllowedSubjectTokenTypes []string
+
+	// TokenExchangeAllowedRequestedTokenTypes are the token type URNs the server may issue.
+	TokenExchangeAllowedRequestedTokenTypes []string
+
+	// TokenExchangeEnforceMayAct enforces the may_act claim during delegation.
+	TokenExchangeEnforceMayAct bool
 
 	// ClientAuthenticationStrategy indicates the Strategy to authenticate client requests
 	ClientAuthenticationStrategy ClientAuthenticationStrategy
@@ -321,6 +337,31 @@ func (c *Config) GetGrantTypeJWTBearerIssuedDateOptional(ctx context.Context) bo
 // GetGrantTypeJWTBearerIDOptional returns the GrantTypeJWTBearerIDOptional field.
 func (c *Config) GetGrantTypeJWTBearerIDOptional(ctx context.Context) bool {
 	return c.GrantTypeJWTBearerIDOptional
+}
+
+// GetTokenExchangeIsEnabled returns the TokenExchangeEnabled field.
+func (c *Config) GetTokenExchangeIsEnabled(context.Context) bool {
+	return c.TokenExchangeEnabled
+}
+
+// GetTokenExchangeCanSkipClientAuth returns the TokenExchangeCanSkipClientAuth field.
+func (c *Config) GetTokenExchangeCanSkipClientAuth(context.Context) bool {
+	return c.TokenExchangeCanSkipClientAuth
+}
+
+// GetTokenExchangeAllowedSubjectTokenTypes returns the TokenExchangeAllowedSubjectTokenTypes field.
+func (c *Config) GetTokenExchangeAllowedSubjectTokenTypes(context.Context) []string {
+	return c.TokenExchangeAllowedSubjectTokenTypes
+}
+
+// GetTokenExchangeAllowedRequestedTokenTypes returns the TokenExchangeAllowedRequestedTokenTypes field.
+func (c *Config) GetTokenExchangeAllowedRequestedTokenTypes(context.Context) []string {
+	return c.TokenExchangeAllowedRequestedTokenTypes
+}
+
+// GetTokenExchangeEnforceMayAct returns the TokenExchangeEnforceMayAct field.
+func (c *Config) GetTokenExchangeEnforceMayAct(context.Context) bool {
+	return c.TokenExchangeEnforceMayAct
 }
 
 // GetGrantTypeJWTBearerCanSkipClientAuth returns the GrantTypeJWTBearerCanSkipClientAuth field.

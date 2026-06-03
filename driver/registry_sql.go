@@ -580,7 +580,8 @@ func (m *RegistrySQL) OAuth2ProviderConfig() fosite.Configurator {
 			Config: conf,
 			Signer: oidcSigner,
 		},
-		Signer: oidcSigner,
+		AccessTokenSigner: m.AccessTokenJWTSigner(),
+		Signer:            oidcSigner,
 	})
 
 	m.oc = conf

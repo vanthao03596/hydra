@@ -902,6 +902,54 @@
                   ]
                 }
               }
+            },
+            "token_exchange": {
+              "type": "object",
+              "additionalProperties": false,
+              "title": "OAuth 2.0 Token Exchange",
+              "description": "Configures the RFC 8693 OAuth 2.0 Token Exchange grant type.",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Enables the RFC 8693 OAuth 2.0 Token Exchange grant type (`urn:ietf:params:oauth:grant-type:token-exchange`).",
+                  "default": false
+                },
+                "allowed_subject_token_types": {
+                  "type": "array",
+                  "description": "The token type URNs accepted as the `subject_token` of a token exchange request.",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "urn:ietf:params:oauth:token-type:access_token",
+                      "urn:ietf:params:oauth:token-type:refresh_token",
+                      "urn:ietf:params:oauth:token-type:id_token",
+                      "urn:ietf:params:oauth:token-type:jwt"
+                    ]
+                  },
+                  "default": [
+                    "urn:ietf:params:oauth:token-type:access_token",
+                    "urn:ietf:params:oauth:token-type:id_token",
+                    "urn:ietf:params:oauth:token-type:jwt"
+                  ]
+                },
+                "allowed_requested_token_types": {
+                  "type": "array",
+                  "description": "The token type URNs the server is allowed to issue in response to a token exchange request.",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "urn:ietf:params:oauth:token-type:access_token",
+                      "urn:ietf:params:oauth:token-type:id_token"
+                    ]
+                  },
+                  "default": ["urn:ietf:params:oauth:token-type:access_token"]
+                },
+                "enforce_may_act": {
+                  "type": "boolean",
+                  "description": "When enabled, delegation (a request that includes an `actor_token`) is only permitted if the `subject_token` carries a `may_act` claim authorizing the actor.",
+                  "default": false
+                }
+              }
             }
           }
         },

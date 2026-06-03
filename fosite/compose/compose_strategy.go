@@ -10,6 +10,7 @@ import (
 	"github.com/ory/hydra/v2/fosite/handler/oauth2"
 	"github.com/ory/hydra/v2/fosite/handler/openid"
 	"github.com/ory/hydra/v2/fosite/handler/rfc8628"
+	"github.com/ory/hydra/v2/fosite/handler/rfc8693"
 	"github.com/ory/hydra/v2/fosite/token/hmac"
 	"github.com/ory/hydra/v2/fosite/token/jwt"
 )
@@ -19,6 +20,10 @@ type CommonStrategyProvider struct {
 	AccessTokenStrat  oauth2.AccessTokenStrategy
 	DeviceStrategy    *rfc8628.DefaultDeviceStrategy
 	OIDCTokenStrategy openid.OpenIDConnectTokenStrategy
+	// AccessTokenSigner is the signer used to mint and decode JWT access tokens. It is
+	// used by the RFC 8693 token exchange handler to validate stateless JWT subject and
+	// actor tokens. It may differ from the embedded (OpenID Connect) Signer.
+	AccessTokenSigner jwt.Signer
 	jwt.Signer
 }
 
@@ -65,6 +70,18 @@ var _ rfc8628.UserCodeStrategyProvider = (*CommonStrategyProvider)(nil)
 
 func (s *CommonStrategyProvider) UserCodeStrategy() rfc8628.UserCodeStrategy {
 	return s.DeviceStrategy
+}
+
+var _ rfc8693.IDTokenValidatorIssuerProvider = (*CommonStrategyProvider)(nil)
+
+func (s *CommonStrategyProvider) IDTokenValidatorIssuer() rfc8693.IDTokenValidatorIssuer {
+	return &oidcIDTokenAdapter{strategy: s.OIDCTokenStrategy, signer: s.Signer}
+}
+
+// AccessTokenJWTSigner returns the signer used to decode JWT access tokens, enabling the
+// token exchange handler to validate stateless JWT subject and actor tokens.
+func (s *CommonStrategyProvider) AccessTokenJWTSigner() jwt.Signer {
+	return s.AccessTokenSigner
 }
 
 type HMACSHAStrategyConfigurator interface {

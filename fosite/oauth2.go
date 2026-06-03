@@ -33,8 +33,16 @@ const (
 	GrantTypeAuthorizationCode GrantType = "authorization_code"
 	GrantTypePassword          GrantType = "password"
 	GrantTypeClientCredentials GrantType = "client_credentials"
-	GrantTypeJWTBearer         GrantType = "urn:ietf:params:oauth:grant-type:jwt-bearer"  //nolint:gosec // this is not a hardcoded credential
-	GrantTypeDeviceCode        GrantType = "urn:ietf:params:oauth:grant-type:device_code" //nolint:gosec // this is not a hardcoded credential
+	GrantTypeJWTBearer         GrantType = "urn:ietf:params:oauth:grant-type:jwt-bearer"     //nolint:gosec // this is not a hardcoded credential
+	GrantTypeDeviceCode        GrantType = "urn:ietf:params:oauth:grant-type:device_code"    //nolint:gosec // this is not a hardcoded credential
+	GrantTypeTokenExchange     GrantType = "urn:ietf:params:oauth:grant-type:token-exchange" //nolint:gosec // this is not a hardcoded credential
+
+	// Token type identifiers for RFC 8693 OAuth 2.0 Token Exchange.
+	// See https://www.rfc-editor.org/rfc/rfc8693.html#section-3
+	TokenTypeURNAccessToken  = "urn:ietf:params:oauth:token-type:access_token"  //nolint:gosec // this is not a hardcoded credential
+	TokenTypeURNRefreshToken = "urn:ietf:params:oauth:token-type:refresh_token" //nolint:gosec // this is not a hardcoded credential
+	TokenTypeURNIDToken      = "urn:ietf:params:oauth:token-type:id_token"      //nolint:gosec // this is not a hardcoded credential
+	TokenTypeURNJWT          = "urn:ietf:params:oauth:token-type:jwt"           //nolint:gosec // this is not a hardcoded credential
 
 	BearerAccessToken string = "bearer"
 )

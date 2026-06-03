@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"net/url"
 	"reflect"
+	"slices"
 	"strings"
 	"time"
 
@@ -516,6 +517,12 @@ func (h *Handler) discoverOidcConfiguration(w http.ResponseWriter, r *http.Reque
 		h.r.Writer().WriteError(w, r, err)
 		return
 	}
+
+	grantTypesSupported := []string{"authorization_code", "implicit", "client_credentials", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"}
+	if h.c.GetTokenExchangeIsEnabled(ctx) {
+		grantTypesSupported = append(grantTypesSupported, string(fosite.GrantTypeTokenExchange))
+	}
+
 	h.r.Writer().Write(w, r, &oidcConfiguration{
 		Issuer:                                 h.c.IssuerURL(ctx).String(),
 		AuthURL:                                h.c.OAuth2AuthURL(ctx).String(),
@@ -533,7 +540,7 @@ func (h *Handler) discoverOidcConfiguration(w http.ResponseWriter, r *http.Reque
 		IDTokenSigningAlgValuesSupported:       []string{key.Algorithm},
 		IDTokenSignedResponseAlg:               []string{key.Algorithm},
 		UserinfoSignedResponseAlg:              []string{key.Algorithm},
-		GrantTypesSupported:                    []string{"authorization_code", "implicit", "client_credentials", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"},
+		GrantTypesSupported:                    grantTypesSupported,
 		ResponseModesSupported:                 []string{"query", "fragment", "form_post"},
 		UserinfoSigningAlgValuesSupported:      []string{"none", key.Algorithm},
 		RequestParameterSupported:              true,
@@ -1105,6 +1112,45 @@ type _ struct {
 
 	// in: formData
 	ClientID string `json:"client_id"`
+
+	// A security token that represents the identity of the party on behalf of whom the
+	// request is being made (RFC 8693 OAuth 2.0 Token Exchange).
+	//
+	// in: formData
+	SubjectToken string `json:"subject_token"`
+
+	// An identifier for the type of the subject_token (RFC 8693).
+	//
+	// in: formData
+	SubjectTokenType string `json:"subject_token_type"`
+
+	// A security token that represents the identity of the acting party for delegation
+	// scenarios (RFC 8693).
+	//
+	// in: formData
+	ActorToken string `json:"actor_token"`
+
+	// An identifier for the type of the actor_token (RFC 8693).
+	//
+	// in: formData
+	ActorTokenType string `json:"actor_token_type"`
+
+	// An identifier for the type of the requested security token (RFC 8693).
+	//
+	// in: formData
+	RequestedTokenType string `json:"requested_token_type"`
+
+	// Indicates the location of the target service or resource where the client intends to
+	// use the requested security token (RFC 8693).
+	//
+	// in: formData
+	Resource string `json:"resource"`
+
+	// The logical name of the target service where the client intends to use the requested
+	// security token (RFC 8693).
+	//
+	// in: formData
+	Audience string `json:"audience"`
 }
 
 // OAuth2 Token Exchange Result
@@ -1131,6 +1177,10 @@ type _ struct {
 
 	// The type of the token issued
 	TokenType string `json:"token_type"`
+
+	// An identifier for the type of the issued security token. Returned for RFC 8693
+	// OAuth 2.0 Token Exchange responses.
+	IssuedTokenType string `json:"issued_token_type"`
 }
 
 // swagger:route POST /oauth2/token oAuth2 oauth2TokenExchange
@@ -1233,6 +1283,31 @@ func (h *Handler) oauth2TokenExchange(w http.ResponseWriter, r *http.Request) {
 			if fosite.DefaultAudienceMatchingStrategy(accessRequest.GetClient().GetAudience(), []string{audience}) == nil {
 				accessRequest.GrantAudience(audience)
 			}
+		}
+	} else if accessRequest.GetGrantTypes().ExactOne(string(fosite.GrantTypeTokenExchange)) {
+		// The RFC 8693 token exchange handler derives the subject, scopes and audiences
+		// from the validated subject_token, so they are not set here. We only populate the
+		// session metadata required to mint the issued token.
+		var accessTokenKeyID string
+		if h.c.AccessTokenStrategy(ctx, client.AccessTokenStrategySource(accessRequest.GetClient())) == "jwt" {
+			accessTokenKeyID, err = h.r.AccessTokenJWTSigner().GetPublicKeyID(ctx)
+			if err != nil {
+				x.LogError(r, err, h.r.Logger())
+				h.r.OAuth2Provider().WriteAccessError(ctx, w, accessRequest, err)
+				events.Trace(ctx, events.TokenExchangeError, events.WithRequest(accessRequest), events.WithError(err))
+				return
+			}
+		}
+
+		session.ClientID = accessRequest.GetClient().GetID()
+		session.KID = accessTokenKeyID
+		session.DefaultSession.Claims.Issuer = h.c.IssuerURL(ctx).String()
+		session.DefaultSession.Claims.IssuedAt = time.Now().UTC()
+
+		// Ensure the RFC 8693 "act" (actor) claim, set by the token exchange handler in
+		// the session's extra claims, is promoted to a top-level claim of JWT access tokens.
+		if !slices.Contains(session.AllowedTopLevelClaims, "act") {
+			session.AllowedTopLevelClaims = append(session.AllowedTopLevelClaims, "act")
 		}
 	}
 

@@ -191,6 +191,25 @@ type GetJWTMaxDurationProvider interface {
 	GetJWTMaxDuration(ctx context.Context) time.Duration
 }
 
+// TokenExchangeConfigProvider returns the provider for configuring the RFC 8693
+// OAuth 2.0 Token Exchange grant type.
+type TokenExchangeConfigProvider interface {
+	// GetTokenExchangeIsEnabled returns whether the token exchange grant type is enabled.
+	GetTokenExchangeIsEnabled(ctx context.Context) bool
+
+	// GetTokenExchangeCanSkipClientAuth returns whether client authentication may be skipped.
+	GetTokenExchangeCanSkipClientAuth(ctx context.Context) bool
+
+	// GetTokenExchangeAllowedSubjectTokenTypes returns the URNs of accepted subject_token_type values.
+	GetTokenExchangeAllowedSubjectTokenTypes(ctx context.Context) []string
+
+	// GetTokenExchangeAllowedRequestedTokenTypes returns the URNs of token types the server may issue.
+	GetTokenExchangeAllowedRequestedTokenTypes(ctx context.Context) []string
+
+	// GetTokenExchangeEnforceMayAct returns whether the may_act claim is enforced during delegation.
+	GetTokenExchangeEnforceMayAct(ctx context.Context) bool
+}
+
 // TokenEntropyProvider returns the provider for configuring the token entropy.
 type TokenEntropyProvider interface {
 	// GetTokenEntropy returns the token entropy.

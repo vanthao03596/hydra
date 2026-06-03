@@ -109,6 +109,7 @@ type Configurator interface {
 	GrantTypeJWTBearerIDOptionalProvider
 	GrantTypeJWTBearerIssuedDateOptionalProvider
 	GetJWTMaxDurationProvider
+	TokenExchangeConfigProvider
 	AudienceStrategyProvider
 	ScopeStrategyProvider
 	RedirectSecureCheckerProvider
